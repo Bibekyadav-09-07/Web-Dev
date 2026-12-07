@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Share surplus food and reduce food waste.">
+    <title>ShareBite | Food Donation Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src ="js/app.js"></script>
+</head>
+<body>
+
+    <div class="announcement">
+        🌱 Give surplus food a second chance. Make every meal count.
+    </div>
+
+    <header class="header">
+        <a class="brand" href="#" data-view="home">
+            <b>S</b> share<span>bite</span>
+        </a>
+
+        <button class="menu" id="menuToggle">☰</button>
+
+        <nav id="nav">
+            <a data-view="home" class="navlink active" href="#">Home</a>
+            <a data-view="browse" class="navlink" href="#">Find Food</a>
+            <a data-view="how" class="navlink" href="#">How it works</a>
+            <a data-view="safety" class="navlink" href="#">Food safety</a>
+        </nav>
+
+        <div id="headerActions">
+            <button class="btn light" data-action="login">Log in</button>
+            <button class="btn primary" data-action="register">Join ShareBite ↗</button>
+        </div>
+    </header>
+
+    <main id="app">
+
+        <!-- HOME PAGE -->
+        <section class="view active" id="view-home">
+
+            <div class="hero wrap">
+
+                <div>
+                    <div class="eyebrow">FOOD SHARED. WASTE REDUCED.</div>
+
+                    <h1>
+                        Good food deserves
+                        <br>
+                        <em>a second chance.</em>
+                    </h1>
+
+                    <p class="lead">
+                        Connect surplus food with people and community
+                        organisations who can use it. A little sharing
+                        can make a big difference.
+                    </p>
+
+                    <div class="actions">
+                        <button class="btn primary big" data-view="browse">
+                            Explore available food →
+                        </button>
+
+                        <button class="btn outline big" data-action="donate">
+                            Become a food donor
+                        </button>
+                    </div>
+
+                    <p class="proof">
+                        🥗 🍞 🍎 Small actions, shared impact
+                    </p>
+                </div>
+
+                <div class="heroimg">
+                    <img
+                        src="src/assets/image.jpg"
+                        alt="Fresh vegetables and healthy meal"
+                    >
+
+                    <div class="float one">
+                        ♻
+                        <b>Waste less</b>
+                        <small>Share more</small>
+                    </div>
+
+                    <div class="float two">
+                        ♥
+                        <b>Food connects us</b>
+                        <small>One donation at a time</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="impact wrap">
+                <div>
+                    <b id="totalCount">0</b>
+                    <small>Food listings</small>
+                </div>
+
+                <div>
+                    <b id="availableCount">0</b>
+                    <small>Available to request</small>
+                </div>
+
+                <div>
+                    <b>1</b>
+                    <small>Shared community goal</small>
+                </div>
+            </div>
+
+            <section class="wrap section">
+
+                <div class="sectionhead">
+                    <div>
+                        <div class="eyebrow">DISCOVER & SHARE</div>
+                        <h2>Food looking for a new home</h2>
+                        <p>
+                            Browse current community listings and find
+                            what is available nearby.
+                        </p>
+                    </div>
+
+                    <button class="textbtn" data-view="browse">
+                        View all listings →
+                    </button>
+                </div>
+
+                <div class="foodgrid" id="homeGrid"></div>
+
+            </section>
+
+            <div class="cta wrap">
+                <div>
+                    <div class="eyebrow">BE PART OF THE CHANGE</div>
+                    <h2>Have extra food? Share the good.</h2>
+                    <p>
+                        Post a surplus-food listing and help someone
+                        in your community.
+                    </p>
+                </div>
+
+                <button class="btn white big" data-action="donate">
+                    Share food →
+                </button>
+            </div>
+
+        </section>
+
+        <!-- FOOD BROWSING PAGE -->
+        <section class="view wrap page" id="view-browse">
+
+            <div class="pagehead">
+                <div class="eyebrow">COMMUNITY FOOD BOARD</div>
+                <h1>Find available food</h1>
+                <p>
+                    Explore donations shared by people and local businesses.
+                </p>
+            </div>
+
+            <div class="filters">
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Search food or pickup area..."
+                >
+
+                <select id="category">
+                    <option value="">All categories</option>
+                    <option>Fresh produce</option>
+                    <option>Bakery</option>
+                    <option>Cooked meals</option>
+                    <option>Dairy</option>
+                    <option>Packaged food</option>
+                    <option>Other</option>
+                </select>
+
+                <select id="location">
+                    <option value="">All pickup areas</option>
+                </select>
+            </div>
+
+            <div class="resultline">
+                <b id="resultCount">0 listings</b>
+                <span>Currently available listings</span>
+            </div>
+
+            <div class="foodgrid" id="browseGrid"></div>
+
+            <div id="browseEmpty" class="empty hidden">
+                🥕
+                <h3>No food listings found</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="view wrap page" id="view-how">
+
+            <div class="pagehead center">
+                <div class="eyebrow">SIMPLE. LOCAL. MEANINGFUL.</div>
+                <h1>How ShareBite works</h1>
+                <p>
+                    Three simple steps help surplus food reach
+                    someone who can use it.
+                </p>
+            </div>
+
+            <div class="steps">
+
+                <article>
+                    <b>01</b>
+                    <div>🥘</div>
+                    <h3>Donors list surplus food</h3>
+                    <p>
+                        Donors add food details, quantity, pickup
+                        area and collection deadline.
+                    </p>
+                </article>
+
+                <article>
+                    <b>02</b>
+                    <div>🔎</div>
+                    <h3>Recipients discover it</h3>
+                    <p>
+                        Community organisations browse available
+                        listings and request food.
+                    </p>
+                </article>
+
+                <article>
+                    <b>03</b>
+                    <div>🤝</div>
+                    <h3>Coordinate collection</h3>
+                    <p>
+                        The donor reviews requests and updates
+                        the listing as it is collected.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="notice">
+                💡
+                <span>
+                    <b>Our purpose</b>
+                    <br>
+                    This academic prototype demonstrates how a digital
+                    platform can support local food-sharing coordination.
+                </span>
+            </div>
+
+        </section>
+
+        <!-- FOOD SAFETY -->
+        <section class="view wrap page" id="view-safety">
+
+            <div class="pagehead">
+                <div class="eyebrow">SHARE RESPONSIBLY</div>
+                <h1>Food safety comes first</h1>
+                <p>
+                    Food donation should always be handled carefully
+                    and responsibly.
+                </p>
+            </div>
+
+            <div class="safety">
+
+                <div class="safetylist">
+
+                    <article>
+                        🌡️
+                        <span>
+                            <b>Maintain safe temperatures</b>
+                            <p>
+                                Follow applicable food-safety guidance
+                                for chilled, frozen and hot foods.
+                            </p>
+                        </span>
+                    </article>
+
+                    <article>
+                        📅
+                        <span>
+                            <b>Check dates and freshness</b>
+                            <p>
+                                Do not list spoiled, contaminated
+                                or unsafe food.
+                            </p>
+                        </span>
+                    </article>
+
+                    <article>
+                        📦
+                        <span>
+                            <b>Use clean packaging</b>
+                            <p>
+                                Protect food from contamination and
+                                communicate known allergens.
+                            </p>
+                        </span>
+                    </article>
+
+                    <article>
+                        📝
+                        <span>
+                            <b>Share accurate information</b>
+                            <p>
+                                Describe the food, quantity, storage
+                                conditions and collection deadline honestly.
+                            </p>
+                        </span>
+                    </article>
+
+                </div>
+
+                <aside>
+                    <h3>Important notice</h3>
+                    <p>
+                        This website does not inspect, certify or guarantee
+                        the safety of donated food. Donors and recipients
+                        must follow applicable local food-safety requirements.
+                    </p>
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- LOGIN AND REGISTRATION -->
+        <section class="view authbg" id="view-auth">
+
+            <div class="authbox">
+
+                <a class="brand centeredbrand" href="#" data-view="home">
+                    <b>S</b> share<span>bite</span>
+                </a>
+
+                <div id="authContent"></div>
+
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="view wrap page" id="view-dashboard">
+
+            <div class="dashhead">
+
+                <div>
+                    <div class="eyebrow">YOUR SHAREBITE SPACE</div>
+                    <h1 id="dashTitle">Dashboard</h1>
+                    <p id="dashSub"></p>
+                </div>
+
+                <button class="btn primary" id="addFood">
+                    ＋ Add food donation
+                </button>
+
+            </div>
+
+            <div class="stats" id="stats"></div>
+
+            <div id="dashContent"></div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="wrap footgrid">
+
+            <div>
+                <a class="brand" href="#" data-view="home">
+                    <b>S</b> share<span>bite</span>
+                </a>
+
+                <p>
+                    Good food deserves a second chance.
+                    <br>
+                    Share more. Waste less.
+                </p>
+            </div>
+
+            <div>
+                <b>Explore</b>
+                <a data-view="browse" href="#">Find food</a>
+                <a data-view="how" href="#">How it works</a>
+                <a data-view="safety" href="#">Food safety</a>
+            </div>
+
+            <div>
+                <b>Get involved</b>
+                <a data-action="register" href="#">Become a donor</a>
+                <a data-action="register" href="#">Join as recipient</a>
+                <a data-action="login" href="#">Member login</a>
+            </div>
+
+            <div>
+                <b>Project information</b>
+                <p>
+                    Academic front-end prototype built with HTML,
+                    CSS and JavaScript. Demo data is stored in this browser.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="wrap footbottom">
+            © 2026 ShareBite — Academic project prototype
+            <span>Made with care 🌱</span>
+        </div>
+
+    </footer>
+
+    <!-- ADD / EDIT DONATION MODAL -->
+    <div class="backdrop hidden" id="modal">
+
+        <div class="modal">
+
+            <div class="modalhead">
+
+                <div>
+                    <div class="eyebrow">SHARE WITH YOUR COMMUNITY</div>
+                    <h2 id="modalTitle">Add a food donation</h2>
+                </div>
+
+                <button class="x" data-action="close">×</button>
+
+            </div>
+
+            <form id="donationForm">
+
+                <input type="hidden" id="foodId">
+
+                <div class="formgrid">
+
+                    <label>
+                        Food name *
+                        <input id="foodName" required maxlength="70"
+                            placeholder="Fresh vegetable meal boxes">
+                    </label>
+
+                    <label>
+                        Category *
+                        <select id="foodCategory" required>
+                            <option value="">Choose category</option>
+                            <option>Fresh produce</option>
+                            <option>Bakery</option>
+                            <option>Cooked meals</option>
+                            <option>Dairy</option>
+                            <option>Packaged food</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Quantity *
+                        <input id="foodQty" type="number" min="1"
+                            max="10000" required>
+                    </label>
+
+                    <label>
+                        Unit *
+                        <select id="foodUnit">
+                            <option>servings</option>
+                            <option>kg</option>
+                            <option>packs</option>
+                            <option>boxes</option>
+                            <option>items</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Pickup area *
+                        <input id="foodLocation" required maxlength="80"
+                            placeholder="New Baneshwor, Kathmandu">
+                    </label>
+
+                    <label>
+                        Collect by *
+                        <input id="foodDeadline" type="datetime-local" required>
+                    </label>
+
+                    <label class="full">
+                        Description / handling notes
+                        <textarea id="foodDesc" rows="3" maxlength="400"
+                            placeholder="Describe food, preparation time and collection instructions."></textarea>
+                    </label>
+
+                </div>
+
+                <p class="formnote">
+                    List only food you believe is safe to donate.
+                    This prototype does not verify food safety.
+                </p>
+
+                <div class="modalactions">
+                    <button type="button" class="btn light" data-action="close">
+                        Cancel
+                    </button>
+
+                    <button class="btn primary" type="submit">
+                        Save donation
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
